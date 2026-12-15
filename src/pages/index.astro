@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site } from '../data/site';
+import {localPath, site } from '../data/site';
 import { getProjects } from '../i18n/content';
 import { localeFromPath, localizedPath } from '../i18n/routing';
 import { translate } from '../i18n/translations';
@@ -22,7 +22,7 @@ const projects = (await getProjects(locale)).filter(({ data }) => data.featured)
     </div>
     <div class="hero-art">
       <div class="art-label"><span>{text.artLabel}</span><span>✳</span></div>
-      <img src="microfrog_logo_icon.png" alt={text.artAlt} />
+      <img src={localPath('microfrog_logo_icon.png')} alt={text.artAlt} />
       <div class="art-caption"><span>{text.artCaption}</span><span>{text.artLocation}</span></div>
     </div>
     <div class="hero-bottom"><span>{text.gameDev} <span>✳</span> {text.creativeCoding} <span>✳</span> {text.experiments}</span><span>{text.personalProjects}</span></div>
