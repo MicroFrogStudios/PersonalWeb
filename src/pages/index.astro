@@ -22,7 +22,7 @@ const projects = (await getProjects(locale)).filter(({ data }) => data.featured)
     </div>
     <div class="hero-art">
       <div class="art-label"><span>{text.artLabel}</span><span>✳</span></div>
-      <img src="/src/assets/microfrog_logo_icon.png" alt={text.artAlt} />
+      <img src="microfrog_logo_icon.png" alt={text.artAlt} />
       <div class="art-caption"><span>{text.artCaption}</span><span>{text.artLocation}</span></div>
     </div>
     <div class="hero-bottom"><span>{text.gameDev} <span>✳</span> {text.creativeCoding} <span>✳</span> {text.experiments}</span><span>{text.personalProjects}</span></div>
