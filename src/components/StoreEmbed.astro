@@ -1,0 +1,22 @@
+---
+import { localeFromPath } from '../i18n/routing';
+import { translate } from '../i18n/translations';
+
+interface Props {
+  title: string;
+  url: string;
+  storeUrl?: string;
+  storeName: string;
+  width: number;
+  height: number;
+  playable?: boolean;
+}
+
+const { title, url, storeUrl, storeName, width, height, playable = false } = Astro.props;
+const text = translate(localeFromPath(Astro.url.pathname));
+---
+
+<div class:list={['store-embed', { 'store-playable': playable }]} style={`--embed-width: ${width}px; --embed-height: ${height}px; --embed-ratio: ${width} / ${height}`}>
+  <iframe title={playable ? text.play(title) : text.storeFrame(title, storeName)} src={url} width={width} height={height} loading="lazy" allowfullscreen={playable}></iframe>
+</div>
+{storeUrl && <a class="text-link embed-link" href={storeUrl}>{text.viewStore(storeName)} <span aria-hidden="true">↗</span></a>}

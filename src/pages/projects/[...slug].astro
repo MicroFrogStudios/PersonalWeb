@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoreEmbed from '../../components/StoreEmbed.astro';
+import { contentLanguage, contentSlug, getProjects } from '../../i18n/content';
+import { localeFromPath, localizedPath } from '../../i18n/routing';
+import { translate } from '../../i18n/translations';
+
+export async function getStaticPaths() {
+  const projects = await getProjects('en');
+  return projects.map((project) => ({ params: { slug: contentSlug(project) }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+const storeUrl = project.data.storeUrl ?? project.data.itchUrl;
+const storeName = project.data.store === 'steam' ? 'Steam' : project.data.store === 'itch' ? 'itch.io' : text.projectWebsite;
+const widgetWidth = project.data.widgetWidth ?? (project.data.store === 'steam' ? 646 : 552);
+const widgetHeight = project.data.widgetHeight ?? (project.data.store === 'steam' ? 190 : 167);
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <article class="shell detail-page">
+    <a class="back-link" href={localizedPath(locale, 'projects/')}>← {text.backProjects}</a>
+    <div class="detail-heading"><div lang={contentLanguage(project)}><p class="eyebrow"><span class="square"></span> {project.data.category}</p><h1>{project.data.title}<span class="accent-dot">.</span></h1><p class="detail-lead">{project.data.summary}</p></div>{storeUrl && <a class="button button-dark" href={storeUrl}>{text.visitStore(storeName)} <span aria-hidden="true">↗</span></a>}</div>
+    <img class="detail-cover" src={project.data.image} alt={project.data.imageAlt} />
+    <div class="detail-layout"><div class="prose"><p class="eyebrow">{text.aboutProject}</p><div lang={contentLanguage(project)}><Content /></div></div><aside class="detail-aside"><p class="eyebrow">{text.details}</p><dl><div><dt>{text.category}</dt><dd lang={contentLanguage(project)}>{project.data.category}</dd></div>{project.data.credits && <div><dt>{text.credits}</dt><dd lang={contentLanguage(project)}>{project.data.credits}</dd></div>}</dl></aside></div>
+    {project.data.playableUrl && <section class="embed-section"><div class="embed-heading"><div><p class="eyebrow"><span class="square"></span> {text.giveItAGo}</p><h2>{text.play(project.data.title)}<span class="accent-dot">.</span></h2></div><p>{text.playNote}</p></div><StoreEmbed title={project.data.title} url={project.data.playableUrl} storeUrl={storeUrl} storeName={storeName} width={1080} height={650} playable /></section>}
+    {project.data.widgetUrl && <section class="embed-section widget-section"><div class="embed-heading"><div><p class="eyebrow"><span class="square"></span> {text.findOnStore(storeName)}</p><h2>{text.seeProject}<span class="accent-dot">.</span></h2></div></div><StoreEmbed title={project.data.title} url={project.data.widgetUrl} storeUrl={storeUrl} storeName={storeName} width={widgetWidth} height={widgetHeight} /></section>}
+  </article>
+</BaseLayout>

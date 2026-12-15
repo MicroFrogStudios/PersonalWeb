@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { contentLanguage, contentSlug } from '../i18n/content';
+import { localeFromPath, localizedPath } from '../i18n/routing';
+import { translate } from '../i18n/translations';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+const projectUrl = localizedPath(locale, `projects/${contentSlug(project)}/`);
+---
+
+<article class="project-card">
+  <a class="project-image" href={projectUrl} aria-label={text.viewProject(project.data.title)}>
+    <img src={project.data.image} alt={project.data.imageAlt} loading="lazy" />
+    <span class="image-index">{String(index + 1).padStart(2, '0')}</span>
+    <span class="image-arrow" aria-hidden="true">↗</span>
+  </a>
+  <div class="project-meta"><span lang={contentLanguage(project)}>{project.data.category}</span><span>{text.projectLabel} / {String(index + 1).padStart(2, '0')}</span></div>
+  <h3 lang={contentLanguage(project)}><a href={projectUrl}>{project.data.title}</a></h3>
+  <p lang={contentLanguage(project)}>{project.data.summary}</p>
+</article>

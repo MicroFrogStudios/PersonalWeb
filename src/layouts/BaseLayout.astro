@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+import { localeFromPath, localizedPath, switchLocalePath } from '../i18n/routing';
+import { translate } from '../i18n/translations';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+const { title, description = text.siteDescription } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${text.siteTitle}`;
+const current = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { label: text.work, href: localizedPath(locale, 'projects/') },
+  { label: text.experience, href: localizedPath(locale, 'experience/') },
+  { label: text.journal, href: localizedPath(locale, 'blog/') },
+];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#c9d8e6" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {Astro.site && <link rel="alternate" hreflang="en" href={new URL(switchLocalePath(Astro.url.pathname, 'en'), Astro.site)} />}
+    {Astro.site && <link rel="alternate" hreflang="es" href={new URL(switchLocalePath(Astro.url.pathname, 'es'), Astro.site)} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{text.skip}</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={localizedPath(locale)} aria-label={text.homeLabel}><span class="brand-mark" aria-hidden="true">m<span>●</span></span><span>microfrog<span class="brand-dot">.</span></span></a>
+        <nav class="main-nav" aria-label={text.navigation}>
+          {links.map((link) => <a href={link.href} aria-current={current.startsWith(link.href.replace(/\/$/, '')) ? 'page' : undefined}>{link.label}</a>)}
+        </nav>
+        <nav class="language-nav" aria-label={text.languages}>
+          <a href={switchLocalePath(Astro.url.pathname, 'en')} hreflang="en" lang="en" aria-current={locale === 'en' ? 'page' : undefined} aria-label={text.english}>EN</a>
+          <a href={switchLocalePath(Astro.url.pathname, 'es')} hreflang="es" lang="es" aria-current={locale === 'es' ? 'page' : undefined} aria-label={text.spanish}>ES</a>
+        </nav>
+        <a class="header-cta" href={localizedPath(locale, 'experience/')}>{text.aboutMe} <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div><a class="footer-brand" href={localizedPath(locale)}>microfrog<span>.</span></a><p>{text.footerDescription}</p></div>
+        <div class="footer-links"><a href={site.itch}>itch.io ↗</a><a href={site.github}>GitHub ↗</a>{site.email && <a href={`mailto:${site.email}`}>{text.email} ↗</a>}</div>
+        <p class="footer-note">{text.footerNote} <span aria-hidden="true">✳</span></p>
+      </div>
+    </footer>
+  </body>
+</html>

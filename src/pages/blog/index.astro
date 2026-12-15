@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contentLanguage, contentSlug, getPosts } from '../../i18n/content';
+import { localeFromPath, localizedPath } from '../../i18n/routing';
+import { translate } from '../../i18n/translations';
+
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+const posts = await getPosts(locale);
+---
+
+<BaseLayout title={text.journal} description={text.journalDescription}>
+  <section class="page-intro shell"><p class="eyebrow"><span class="square"></span> {text.notes}</p><h1>{text.journalHeading}<span class="accent-dot">.</span></h1><p>{text.journalIntro}</p></section>
+  <section class="content-section"><div class="shell journal-list"><div class="listing-top"><span>{text.allPosts}</span><span>{text.postCount(posts.length)}</span></div>{posts.length ? posts.map((post) => <article class="journal-entry"><time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</time><div lang={contentLanguage(post)}><h2><a href={localizedPath(locale, `blog/${contentSlug(post)}/`)}>{post.data.title}</a></h2><p>{post.data.description}</p></div><a class="journal-arrow" href={localizedPath(locale, `blog/${contentSlug(post)}/`)} aria-label={text.readPost(post.data.title)}>↗</a></article>) : <div class="empty-state"><span aria-hidden="true">✳</span><h2>{text.emptyTitle}</h2><p>{text.emptyDescription}</p></div>}</div></section>
+</BaseLayout>

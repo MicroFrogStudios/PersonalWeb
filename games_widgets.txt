@@ -1,0 +1,18 @@
+Zanni embed iframe code:
+
+<iframe frameborder="0" src="https://itch.io/embed-upload/16349495?color=333333" allowfullscreen="" width="1080" height="650"><a href="https://microfrogdev.itch.io/zanni">Play Zanni on itch.io</a></iframe>
+
+Zanni widget code:
+
+<iframe frameborder="0" src="https://itch.io/embed/4238006?linkback=true&amp;dark=true" width="552" height="167"><a href="https://microfrogdev.itch.io/zanni">Zanni by microfrog, Marah, Omnomnado, Axarth, Ferguriz</a></iframe>
+
+Not a Fishing Game widget code:
+
+<iframe frameborder="0" src="https://itch.io/embed/5161941?linkback=true&amp;dark=true" width="552" height="167"><a href="https://microfrogdev.itch.io/not-a-fishing-game">Not a Fishing Game (Prototype) by microfrog, Kondorriano</a></iframe>
+
+Rogue city widget code:
+
+<iframe frameborder="0" src="https://itch.io/embed/3173715?linkback=true&amp;dark=true" width="552" height="167"><a href="https://microfrogdev.itch.io/microfrogs-rogue-city">Microfrog's rogue city by microfrog</a></iframe>
+
+VHS ANIMA widget code:
+<iframe src="https://store.steampowered.com/widget/4731010/" frameborder="0" width="646" height="190"></iframe>

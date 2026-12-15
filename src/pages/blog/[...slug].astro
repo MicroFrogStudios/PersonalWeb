@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { contentLanguage, contentSlug, getPosts } from '../../i18n/content';
+import { localeFromPath, localizedPath } from '../../i18n/routing';
+import { translate } from '../../i18n/translations';
+
+export async function getStaticPaths() {
+  const posts = await getPosts('en');
+  return posts.map((post) => ({ params: { slug: contentSlug(post) }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="shell article-page"><a class="back-link" href={localizedPath(locale, 'blog/')}>← {text.allPosts}</a><p class="eyebrow"><span class="square"></span> <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p><div lang={contentLanguage(post)}><h1>{post.data.title}<span class="accent-dot">.</span></h1><p class="detail-lead">{post.data.description}</p><div class="prose article-content"><Content /></div></div></article>
+</BaseLayout>

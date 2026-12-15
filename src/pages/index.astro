@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../data/site';
+import { getProjects } from '../i18n/content';
+import { localeFromPath, localizedPath } from '../i18n/routing';
+import { translate } from '../i18n/translations';
+
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+const projects = (await getProjects(locale)).filter(({ data }) => data.featured);
+---
+
+<BaseLayout>
+  <section class="hero shell">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="status-dot"></span> {text.heroEyebrow} <span class="eyebrow-line"></span> {text.portfolio}</div>
+      <h1>{text.hello} <span>microfrog<span class="hero-period">.</span></span></h1>
+      <p class="hero-lead">{text.heroLead}</p>
+      <p class="hero-description">{text.heroDescription}</p>
+      <div class="hero-actions"><a class="button button-dark" href="#selected-work">{text.explore} <span aria-hidden="true">↓</span></a><a class="button button-outline" href={localizedPath(locale, 'experience/')}>{text.moreAbout} <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="hero-art">
+      <div class="art-label"><span>{text.artLabel}</span><span>✳</span></div>
+      <img src="/src/assets/microfrog_logo_icon.png" alt={text.artAlt} />
+      <div class="art-caption"><span>{text.artCaption}</span><span>{text.artLocation}</span></div>
+    </div>
+    <div class="hero-bottom"><span>{text.gameDev} <span>✳</span> {text.creativeCoding} <span>✳</span> {text.experiments}</span><span>{text.personalProjects}</span></div>
+  </section>
+
+  <section class="work-section" id="selected-work">
+    <div class="shell">
+      <div class="section-heading"><div><p class="eyebrow section-kicker"><span class="square"></span> {text.selectedKicker}</p><h2>{text.selectedWork}<span class="accent-dot">.</span></h2></div><a class="text-link all-work" href={localizedPath(locale, 'projects/')}>{text.allProjects} <span aria-hidden="true">↗</span></a></div>
+      <div class="project-grid">{projects.map((project, index) => <ProjectCard project={project} index={index} />)}</div>
+    </div>
+  </section>
+
+  <section class="about-strip"><div class="shell about-inner"><div><p class="eyebrow"><span class="square"></span> {text.aboutKicker}</p><h2>{text.curiosity}<br /><em>{text.curiosityEnd}</em></h2></div><div class="about-copy"><p>{text.aboutDescription}</p><a class="text-link" href={localizedPath(locale, 'experience/')}>{text.getToKnow} <span aria-hidden="true">↗</span></a></div><span class="about-star" aria-hidden="true">✳</span></div></section>
+  <section class="contact-band"><div class="shell contact-inner"><div><p class="eyebrow">{text.contactKicker}</p><h2>{text.contactTitle}<span>.</span></h2></div><a class="button button-light" href={site.email ? `mailto:${site.email}` : localizedPath(locale, 'experience/')}>{site.email ? text.sayHello : text.moreAbout} <span aria-hidden="true">↗</span></a></div></section>
+</BaseLayout>

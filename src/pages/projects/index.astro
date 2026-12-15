@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../i18n/content';
+import { localeFromPath } from '../../i18n/routing';
+import { translate } from '../../i18n/translations';
+
+const locale = localeFromPath(Astro.url.pathname);
+const text = translate(locale);
+const projects = await getProjects(locale);
+---
+
+<BaseLayout title={text.projectsTitle} description={text.projectsDescription}>
+  <section class="page-intro shell"><p class="eyebrow"><span class="square"></span> {text.projectArchive}</p><h1>{text.projectHeading}<span class="accent-dot">.</span></h1><p>{text.projectIntro}</p></section>
+  <section class="listing-section"><div class="shell"><div class="listing-top"><span>{text.allProjects}</span><span>{text.projectCount(projects.length)}</span></div><div class="project-grid">{projects.map((project, index) => <ProjectCard project={project} index={index} />)}</div></div></section>
+</BaseLayout>
